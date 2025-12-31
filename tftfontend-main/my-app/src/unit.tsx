@@ -127,7 +127,7 @@ const columns: GridColDef<Champion>[] = [
   },
   {
     field: "label",
-    headerName: "Item Name",
+    headerName: "Unit Name",
     flex: 1,
     minWidth: 240,
   },

@@ -4,7 +4,7 @@ import ChampionFilters from "./explorer";
 import { ChampionPlacement } from "./unit";
 import { TraitPlacement } from "./trait";
 import Layout from "./layout";
-
+import LittleBuddyBotLinks from "./information";
 const routes: RouteObject[] = [
   {
     path: "/",
@@ -14,6 +14,7 @@ const routes: RouteObject[] = [
       { path: "/items", element: <ItemPlacement /> }, // "/items"
       { path: "/units", element: <ChampionPlacement /> }, // "/unit"
       { path: "/traits", element: <TraitPlacement /> }, // "/trait"
+      { path: "/information", element: <LittleBuddyBotLinks /> }, // "/information"
     ],
   },
 ];

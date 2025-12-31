@@ -1,9 +1,11 @@
 {
   "dependencies": {
+    "@mui/x-data-grid": "^8.23.0",
     "react-router-dom": "^7.11.0"
   },
   "devDependencies": {
     "@types/react-dom": "^19.2.3",
+    "@types/react-router-dom": "^5.3.3",
     "vite": "^7.3.0"
   }
 }

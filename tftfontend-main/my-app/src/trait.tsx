@@ -169,7 +169,7 @@ const columns: GridColDef<Trait>[] = [
   },
   {
     field: "label",
-    headerName: "Item Name",
+    headerName: "Trait Name",
     flex: 1,
     minWidth: 240,
   },

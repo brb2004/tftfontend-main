@@ -9,6 +9,7 @@ export default function Layout() {
         <NavLink to="/units">Units</NavLink>
         <NavLink to="/items">Items</NavLink>
         <NavLink to="/traits">Traits</NavLink>
+        <NavLink to="/information">Information</NavLink>
       </header>
 
       {/* Page content renders here */}
