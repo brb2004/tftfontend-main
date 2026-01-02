@@ -11,51 +11,32 @@ interface Champion {
   id: number;
   label: string;
   image: string;
+  logicalname: string;
 }
 interface Item {
   id: number;
   label: string;
   image: string;
+  logicalname: string;
 }
 export interface Trait {
   id: number;
   label: string;
   tier: number;
   image: string;
+  logicalname: string;
+}
+interface Placement {
+  games: number,
+  placement: number,
 }
 
-export async function clientAction(request: Request) {
-  let formData = await request.formData();
-
-  console.log("form submitted", JSON.stringify(formData))
-  try {
-    const options = {
-      method: "GET",
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(Object.fromEntries(formData.entries()))
-    };
-    const url = 'http://127.0.0.1:5000/placement';
-    const response = await fetch(url, options);
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    return redirect("/")
-  } catch (e: any) {
-    console.error("category submission failed", e)
-    return { ok: false, error: e }
-  } finally {
-    //setLoading(false);
-  }
-}
 
 const ChampionFilters = () => {
   const [selectedFilter1, setSelectedFilter1] = React.useState<Champion | Item | Trait | null>(null);
   const [selectedFilter2, setSelectedFilter2] = React.useState<Champion | Item | Trait | null>(null);
   const [selectedFilter3, setSelectedFilter3] = React.useState<Champion | Item | Trait | null>(null);
-  const [placement, setPlacement] = React.useState<number | null>(null);
+  const [totalSummary, setTotalSummary] = React.useState<Placement | null>(null);
   const [loadingPlacement, setLoadingPlacement] = React.useState(false);
   const [placementError, setPlacementError] = React.useState<string | null>(null);
 
@@ -73,25 +54,23 @@ const fetchPlacement = async () => {
 
   try {
     const options = {
-      method: 'POST', // <-- use POST since you're sending a body
+      method: 'GET', // <-- use POST since you're sending a body
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(payload),
     };
 
-    const response = await fetch('http://127.0.0.1:5000/placement?unit', options);
+    const response = await fetch(`http://127.0.0.1:5000/?option1=${selectedFilter1?.logicalname}&option2=${selectedFilter2?.logicalname}&option3=${selectedFilter3?.logicalname}`, options);
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
     const data = await response.json();
-    const value = data.placement ?? data.avg_placement;
-
-    setPlacement(typeof value === "number" ? value : Number(value));
+    console.log(data)
+    setTotalSummary(data);
   } catch (e: any) {
-    setPlacement(null);
+    setTotalSummary(null);
     setPlacementError(e.message);
   } finally {
     setLoadingPlacement(false);
@@ -102,7 +81,7 @@ const fetchPlacement = async () => {
 React.useEffect(() => {
   // only fetch if at least 1 selection exists
   if (![selectedFilter1, selectedFilter2, selectedFilter3].some(Boolean)) {
-    setPlacement(null);
+    setTotalSummary(null);
     setPlacementError(null);
     return;
   }
@@ -416,13 +395,19 @@ React.useEffect(() => {
                 <Typography color="error">{placementError}</Typography>
               )}
 
-              {!loadingPlacement && !placementError && placement == null && (
+              {!loadingPlacement && !placementError && totalSummary == null && (
                 <Typography color="text.secondary">—</Typography>
               )}
 
-              {!loadingPlacement && !placementError && placement != null && (
+              {!loadingPlacement && !placementError && totalSummary != null && (
                 <Typography variant="h5" fontWeight={700}>
-                  {Number.isFinite(placement) ? placement.toFixed(2) : String(placement)}
+                  {Number.isFinite(totalSummary.placement) ? totalSummary.placement.toFixed(2) : String(totalSummary.placement)}
+                </Typography>
+              )}
+              <Typography variant="subtitle2">Games Played</Typography>
+              {!loadingPlacement && !placementError && totalSummary != null && (
+                <Typography variant="h5" fontWeight={700}>
+                  {Number.isFinite(totalSummary.games) ? totalSummary.games.toFixed(2) : String(totalSummary.games)}
                 </Typography>
               )}
               </Box>
